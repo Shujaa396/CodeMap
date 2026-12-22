@@ -1,0 +1,40 @@
+# Build outputs
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Aa]rtifacts/
+[Tt]estResults/
+
+# Visual Studio and IDE state
+.vs/
+.idea/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Local release/publish output
+release/
+**/publish/
+
+# Local databases and database sidecars
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+
+# Local configuration, credentials, and signing material
+.env
+.env.*
+!.env.example
+secrets.json
+appsettings.*.local.json
+*.pfx
+*.snk
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.orig
