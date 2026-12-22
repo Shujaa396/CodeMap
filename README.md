@@ -1,6 +1,43 @@
 # CodeMap — Software Dependency Explorer
 
+<p align="center">
+  <strong>Understand the structure behind your C# code.</strong><br/>
+  A Windows desktop application for source analysis, interactive dependency exploration and architecture insights.
+</p>
+
+<p align="center">
+  <a href="https://codemap-explorer.vercel.app"><img alt="Project website" src="https://img.shields.io/badge/Project%20Website-Vercel-000000?logo=vercel&logoColor=white"></a>
+  <a href="https://github.com/Shujaa396/CodeMap/releases/tag/v1.0.0"><img alt="Latest release" src="https://img.shields.io/badge/Release-v1.0.0-2563eb"></a>
+  <img alt="Platform" src="https://img.shields.io/badge/Platform-Windows%20x64-0078D4?logo=windows&logoColor=white">
+  <img alt=".NET" src="https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&logoColor=white">
+  <img alt="License" src="https://img.shields.io/badge/License-See%20repository-lightgrey">
+</p>
+
+## Technology stack
+
+<p>
+  <img alt="C#" src="https://img.shields.io/badge/C%23-9B4F96?logo=csharp&logoColor=white">
+  <img alt=".NET 10" src="https://img.shields.io/badge/.NET%2010-512BD4?logo=dotnet&logoColor=white">
+  <img alt="WPF" src="https://img.shields.io/badge/WPF-XAML-0078D4?logo=windows&logoColor=white">
+  <img alt="Roslyn" src="https://img.shields.io/badge/Roslyn-Compiler%20Platform-5C2D91">
+  <img alt="SQLite" src="https://img.shields.io/badge/SQLite-Database-003B57?logo=sqlite&logoColor=white">
+  <img alt="Visual Studio" src="https://img.shields.io/badge/Visual%20Studio-IDE-5C2D91?logo=visualstudio&logoColor=white">
+  <img alt="GitHub" src="https://img.shields.io/badge/GitHub-Source-181717?logo=github&logoColor=white">
+  <img alt="Vercel" src="https://img.shields.io/badge/Vercel-Project%20site-000000?logo=vercel&logoColor=white">
+</p>
+
+## Project overview
+
 CodeMap is a Windows desktop application that analyzes C# source files and presents a searchable component inventory, an interactive dependency graph, architecture findings, and exportable reports. Analysis is performed locally; CodeMap does not build or execute imported projects.
+
+**Project website:** [codemap-explorer.vercel.app](https://codemap-explorer.vercel.app)  
+**Download:** [CodeMap v1.0.0 — Windows x64](https://github.com/Shujaa396/CodeMap/releases/tag/v1.0.0)
+
+## Interface preview
+
+The image below is an illustrative interface preview for the project website, not a direct screenshot from the running WPF application. Actual application screenshots can be added under `docs/screenshots/` after capturing them from the published desktop build.
+
+![Illustrative CodeMap dependency graph interface preview](website/assets/codemap-interface-preview.svg)
 
 ## Problem statement
 
@@ -16,11 +53,12 @@ Understanding how types in an unfamiliar codebase relate can require substantial
 
 ## Technologies
 
-- C# and .NET 10 (`net10.0-windows`)
-- WPF with XAML and MVVM-style view models/commands
-- Microsoft Roslyn (`Microsoft.CodeAnalysis.CSharp`)
-- SQLite (`Microsoft.Data.Sqlite`)
+- **C# and .NET 10** (`net10.0-windows`)
+- **WPF with XAML** and MVVM-style view models/commands
+- **Microsoft Roslyn** (`Microsoft.CodeAnalysis.CSharp`)
+- **SQLite** (`Microsoft.Data.Sqlite`)
 - Built-in WPF Canvas-based graph rendering
+- **Visual Studio 2026** for development
 
 ## Architecture
 
@@ -48,6 +86,15 @@ This is static analysis, not a complete build or runtime call-graph analysis. Pr
 
 ## Install and run
 
+### Download the Windows application
+
+1. Open the [CodeMap v1.0.0 release](https://github.com/Shujaa396/CodeMap/releases/tag/v1.0.0).
+2. Download `CodeMap-v1.0.0-win-x64.zip`.
+3. Extract the complete ZIP to a folder.
+4. Run `CodeMap.exe` from the extracted folder.
+
+The release is a self-contained Windows x64 publish. Distribute and run the complete extracted folder, not only the executable.
+
 ### Run from source
 
 1. Install the .NET 10 SDK and Visual Studio with the **.NET desktop development** workload, or use the .NET CLI on Windows.
@@ -67,13 +114,9 @@ dotnet build .\CodeMap.csproj --configuration Release
 
 ### Publish a self-contained Windows x64 build
 
-From the project directory:
-
 ```powershell
 dotnet publish .\CodeMap.csproj --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=false -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -p:DebugSymbols=false --output .\release\win-x64
 ```
-
-The published directory includes the native SQLite runtime and does not require the end user to install the .NET runtime. Distribute the complete publish directory, not only `CodeMap.exe`.
 
 ## Import and analyze a project
 
@@ -90,7 +133,7 @@ By default, the SQLite database is stored at `%LOCALAPPDATA%\CodeMap\codemap.db`
 
 ## Screenshots
 
-Screenshots can be added here for the Dashboard, Code Explorer, Dependency Graph, Architecture Analysis, and Analysis History. No screenshots are currently included in this repository.
+Real desktop screenshots of the Dashboard, Code Explorer, Dependency Graph, Architecture Analysis, and Analysis History have not yet been added. The website contains a clearly labelled illustrative preview only. Capture the running Windows application and place genuine screenshots in `docs/screenshots/` before replacing this note with actual captures.
 
 ## Known limitations
 
@@ -99,8 +142,12 @@ Screenshots can be added here for the Dashboard, Code Explorer, Dependency Graph
 - Runtime-only behavior, reflection, dynamic calls, dependency injection registrations, and conditional build configurations cannot be comprehensively inferred.
 - Project scanning is recursive and excludes common generated/tool directories; inaccessible files or directories are skipped with warnings.
 - The graph layout is a simple automatic layout and dense or very large graphs may require filtering, search, or focus to explore comfortably.
-- The application targets Windows WPF and is not cross-platform.
+- The application targets Windows WPF and is not cross-platform. The Vercel website is a project information/download page; it does not run the WPF desktop application in a browser.
 
 ## Smoke verification
 
 The project has been exercised with deterministic Stage 2–5 smoke harnesses for Roslyn parsing (including malformed/empty input and cancellation), dependency extraction and graph filtering, BFS/DFS/Tarjan cycle behavior, and SQLite persistence/history/JSON/CSV export. A Stage 6 integration smoke harness also exercised import through export, modern `.slnx` discovery, cycle findings, empty/missing source folders, corrupt-database error reporting, and reopening saved results in a separate process. These harnesses are development artifacts, not a checked-in automated test project. The WPF dialog-driven end-to-end workflow should also be manually verified as described in [USER_GUIDE.md](USER_GUIDE.md).
+
+---
+
+<p align="center">Built by <a href="https://github.com/Shujaa396">Syed Shujaa Hussain</a> · <a href="https://codemap-explorer.vercel.app">Project website</a></p>
